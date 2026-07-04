@@ -1,0 +1,24 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "library"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Roadmap {
+  id              String   @id @default(uuid())
+  createdAt       DateTime @default(now())
+  role            String
+  experience      String
+  skill           String
+  timeCommitment  String
+  goal            String
+  title           String
+  gapAnalysis     String   // JSON string of { currentLevel: string, targetLevel: string, missingConcepts: string[] }
+  weeks           String   // JSON string of Week[]
+  project         String   // JSON string of { title: string, description: string, techStack: string[], keyFeatures: string[] }
+  readinessScore  String   // "Beginner" | "Intermediate" | "Advanced"
+  isSaved         Boolean  @default(true)
+}
